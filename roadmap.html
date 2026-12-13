@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap - CAFE89 Documentation</title>
+<meta name="description" content="Shipped systems and the next slices.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://cafe89.dakidarts.com/roadmap.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAFE89">
+<meta property="og:title" content="Roadmap">
+<meta property="og:description" content="Shipped systems and the next slices.">
+<meta property="og:url" content="https://cafe89.dakidarts.com/roadmap.html">
+<meta property="og:image" content="https://cafe89.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=00cda9ad5c">
+<script>
+(function(){try{var t=localStorage.getItem('cafe89-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">CAFE89 <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/cafe89" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html" class="active">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Reference</span></div>
+      <h1>Roadmap</h1>
+
+
+<p>Done in the Django build so far:</p>
+<ul>
+<li>Full model layer (UUID public_ids, telemetry metadata on every app), migrations, Cafe89 seed extracted from the static template.</li>
+<li>Public site: all 18 core pages + per-collection detail/category/tag pages from CMS blocks; server-side basket; checkout with Stripe/PayPal/Flutterwave/Paystack/manual + verified, idempotent webhooks; bookings inbox; contact inbox; moderated comments/reviews.</li>
+<li>Content Studio: Shopify-style editor (left sections/library, centre device preview, right inspector, top controls), drafts with conflict detection, locks, revisions, presets, media picker/upload, per-language block editing.</li>
+<li>Space dashboard on the shared Spark framework: overview analytics, paginated thumbnail lists for every resource, tabbed settings (identity/theme/SEO/commerce/locale/social/payments/email/sign-in), media library, taxonomy manager, menus/redirects.</li>
+<li>Newsletter/Email Studio with SMTP + SendGrid/Mailgun/Postmark/Resend/SES providers, campaigns, segments, suppressions, open/click telemetry.</li>
+<li>Notifications, banners with CTR telemetry, support tickets, search index + faceted search, sitemap/RSS, health probes, scheduled jobs.</li>
+<li>i18n en/fr/es/de/pt/ar (storefront fully translated, RTL Arabic), dark/light themes driven by DB tokens.</li>
+<li>Dakidarts LicenseHub enforcement (dakidarts edition), codester + demo editions, VPS demo deployment assets (port 8052).</li>
+</ul>
+<p>Known follow-ups (honest list):</p>
+<ul>
+<li>~420 internal dashboard/account gettext strings still fall back to English (storefront is complete); translate incrementally in locale/*.po and recompile.</li>
+<li>MenuDish has no public detail page (menu explorer is the menu); add one only if buyers ask — Studio blocks can link dishes externally meanwhile.</li>
+<li>Demo VPS deployment is prepared (deploy/, port 8052) but must be executed/verified on the host; screenshots in the HTML docs should be recaptured after any dashboard/template change via scripts/capture_docs_shots.py.</li>
+<li>Distribution archives should be rebuilt and extraction-tested on every release (see DISTRIBUTION.md).</li>
+</ul>
+      <nav class="docs-pager"><a class="prev" href="architecture.html"><span>Previous</span>Architecture</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">CAFE89</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/cafe89" target="_blank" rel="noopener">Buy CAFE89</a><a href="https://cafe89.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 CAFE89. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">demo-cafe89.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=00cda9ad5c"></script>
+</body>
+</html>

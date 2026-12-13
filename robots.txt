@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cafe89.dakidarts.com/sitemap.xml
