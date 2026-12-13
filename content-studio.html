@@ -53,7 +53,7 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
       <h1>Content Studio</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#how-saving-works">How saving works</a><a class="" href="#blocks-sections">Blocks / sections</a><a class="" href="#adding-a-block">Adding a block</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#how-saving-works">How saving works</a><a class="" href="#blocks-sections">Blocks / sections</a><a class="" href="#adding-a-block">Adding a block</a><a class="" href="#studio-phase-2">Studio phase 2</a></nav>
 
 <p>Space → Pages → open a page → Studio (/space/editor/&lt;uuid&gt;/). Layout follows the Shopify theme-editor pattern:</p>
 <ul>
@@ -76,6 +76,13 @@
 <p>Detail/archive template pages (kind=archive/detail per collection) are ordinary CMS pages: staff can restyle the shop archive or a product page in the Studio without touching templates, and the same template serves every item in the collection.</p>
 <h2 id="adding-a-block">Adding a block</h2>
 <p>Register a BlockDefinition with typed fields, add templates/cms/blocks/&lt;slug&gt;.html using Cafe89 tm-<em>/c89-</em> classes (flat colour, uniform radius, no dots, no gradients), enrich data in renderer._enrich if it needs querysets, then it appears in the Library automatically. Document it in AGENTS.md.</p>
+<h2 id="studio-phase-2">Studio phase 2</h2>
+<ul>
+<li>Section library modal: category chips with counts, recently-used row (per-editor localStorage), live scaled previews for all 57 sections, keyboard navigation (arrows + Enter, Esc closes), hover preview zoom, and insert-after-selected behaviour (new sections land under the currently selected one, not just at the end).</li>
+<li>Detail template pages preview a real sample item: the top-bar sample picker feeds <code>?sample=&lt;slug&gt;</code> into the preview token URL, so buy panels/galleries render against actual products/posts/services/projects; double-clicking a section in the preview selects it and focuses its first inspector field.</li>
+<li>Page settings drawer shows a live search-result (SEO) preview that updates as you type the SEO title/description in the current editing language.</li>
+<li>Page settings also expose a social share image (OG) picker and canonical URL (wired to the public og:image/canonical tags, resolved on publish and in draft preview) with a live social-card preview beside the search snippet preview.</li>
+</ul>
       <nav class="docs-pager"><a class="prev" href="features.html"><span>Previous</span>Features</a><a class="next" href="dashboard.html"><span>Next</span>Dashboard & design system</a></nav>
     </article>
   </main>

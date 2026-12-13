@@ -53,7 +53,7 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
       <h1>Commerce &amp; payments</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#shop-and-basket">Shop and basket</a><a class="" href="#payments-and-webhooks">Payments and webhooks</a><a class="" href="#bookings">Bookings</a><a class="" href="#reviews-coupons-downloads">Reviews, coupons, downloads</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#shop-and-basket">Shop and basket</a><a class="" href="#payments-and-webhooks">Payments and webhooks</a><a class="" href="#bookings">Bookings</a><a class="" href="#reviews-coupons-downloads">Reviews, coupons, downloads</a><a class="" href="#phase-2-commerce-depth">Phase-2 commerce depth</a></nav>
 
 <h2 id="shop-and-basket">Shop and basket</h2>
 <ul>
@@ -68,6 +68,14 @@
 <p>POST /booking/submit/ (honeypot + rate-limited) creates a Booking (table/room/workshop/event, date/time/guests/occasion/notes), notifies staff (Notification kind=booking, Space → Bookings badge), and emails the guest a confirmation-request. Staff confirm/cancel/assign from /space/bookings/&lt;uuid&gt;/; confirming emails the guest. Service detail pages also accept enquiries via ServiceInquiry (/space/inquiries/).</p>
 <h2 id="reviews-coupons-downloads">Reviews, coupons, downloads</h2>
 <p>Product reviews and journal comments are moderated (pending → approved) with staff notifications. Coupons support percent/fixed, validity windows, min subtotal, product restrictions and usage caps. Purchased downloadable files (e.g. the Cafe89 gift-card product) are served once-per-limit via signed token URLs with download telemetry; private media is never web-accessible directly.</p>
+<h2 id="phase-2-commerce-depth">Phase-2 commerce depth</h2>
+<ul>
+<li>Purchase options: products and menu dishes carry option groups (grind for beans, milk for lattes, size for drinks) defined in Space content forms (<code>Label | choice, choice</code> per line). The buy panel renders selects, the basket stores the chosen label per line, and the order item keeps it (<code>Grind: Ground for espresso</code>) through to the staff order page. Invalid posted choices fall back to the first choice.</li>
+<li>Pickup slot: checkout captures an optional pickup date/time into order metadata and notes.</li>
+<li>Persistent baskets: signed-in customers have their basket mirrored to a durable Cart row, restored on login, and reminded once by email after 24h idle (<code>run_scheduled</code> cart_reminders).</li>
+<li>Guest order tracking at /orders/track/ (order number + email) shows a placed/paid/ready timeline and the receipt link.</li>
+<li>Staff status changes (paid/cancelled) email the customer automatically.</li>
+</ul>
       <nav class="docs-pager"><a class="prev" href="dashboard.html"><span>Previous</span>Dashboard & design system</a><a class="next" href="services.html"><span>Next</span>Services workspace</a></nav>
     </article>
   </main>
