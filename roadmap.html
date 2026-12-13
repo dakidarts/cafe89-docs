@@ -68,7 +68,7 @@
 </ul>
 <p>Known follow-ups (honest list):</p>
 <ul>
-<li>~420 internal dashboard/account gettext strings still fall back to English (storefront is complete); translate incrementally in locale/*.po and recompile.</li>
+<li>i18n catalogs are complete (1,001/1,001 entries in fr/es/de/pt/ar). Keep them that way: new strings need hand-written translations in the same commit.</li>
 <li>MenuDish has no public detail page (menu explorer is the menu); add one only if buyers ask — Studio blocks can link dishes externally meanwhile.</li>
 <li>Demo VPS deployment is prepared (deploy/, port 8052) but must be executed/verified on the host; screenshots in the HTML docs should be recaptured after any dashboard/template change via scripts/capture_docs_shots.py.</li>
 <li>Distribution archives should be rebuilt and extraction-tested on every release (see DISTRIBUTION.md).</li>

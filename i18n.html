@@ -63,7 +63,7 @@
 <li>CMS content — PageBlock.translations JSON per block, overlaid by localized_data(language) at render; the Studio inspector has a per-section language selector, and page titles translate via Page.translations.</li>
 </ol>
 <p>Enabled languages are controlled in Space → Settings → Locale (default language + checkboxes); the switcher only shows enabled ones. Finance numbers use SiteSettings currency settings; dates use Django i18n formatting.</p>
-<p>Current coverage: storefront chrome (nav, shop, basket, checkout, booking, menu, search, reviews, comments) is fully translated in all five non-English languages; a minority of internal dashboard/account strings fall back to English until translated in the .po files (empty msgstr = English fallback, by design).</p>
+<p>Current coverage: all 1,001 catalog entries are translated in fr/es/de/pt/ar (0 empty, 0 fuzzy) — storefront, dashboard and account areas alike. New strings must land with translations in the same commit: run makemessages -a, fill the new msgstr values by hand, then compilemessages. Watch for fuzzy carry-over entries (excluded from .mo) and multiline msgids when auditing empties.</p>
       <nav class="docs-pager"><a class="prev" href="search.html"><span>Previous</span>Search</a><a class="next" href="deployment.html"><span>Next</span>Deployment</a></nav>
     </article>
   </main>
