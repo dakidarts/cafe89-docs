@@ -47,7 +47,7 @@
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
@@ -58,7 +58,9 @@
 <p>Every staff surface lives under /space/ and uses the shared Spark dashboard framework (static/dashboard/css/dashboard.css + cafe89-admin.css): dark sidebar with grouped navigation and live count badges, topbar with quick-create, global search, notifications popover, theme toggle and profile menu, Spark page headers, table cards, chips, tabs, drawers and modals.</p>
 <p>Rules that keep surfaces consistent:</p>
 <ul>
-<li>Lists are generic ResourceSpec tables (apps/dashboard/resources.py): search box, filter dropdowns, bulk actions, pagination (12/page), and a leading thumbnail column — image thumbnails for media-backed rows, icon thumbnails otherwise. Never hand-roll a list page.</li>
+<li>Lists are generic ResourceSpec tables (apps/dashboard/resources.py): search box, filter dropdowns, bulk actions, pagination (12/page), and a leading thumbnail column — image thumbnails for media-backed rows, icon thumbnails otherwise. Never hand-roll a list page; the rich preview galleries for Email templates and Banners are the two intentional domain list surfaces (banner_views.banner_list, email_views.email_template_list) so every template/banner renders a true preview inside its card.</li>
+<li>Customer account area (/account/) is a separate public shell: profile photo editor (upload/remove, 5 MB limit), left account sidebar with avatar, role, member-since, grouped nav with live counts, sign-out, stats dashboard, responsive cards/tables/forms styled in static/public/css/account.css using the public theme tokens.</li>
+<li>Banner Studio (/space/banners/) and Email Studio (/space/email-templates/) use studio-style editors with left rails, live device previews, right inspectors, template libraries and media-library pickers, matching the Content Studio's visual language (flat surfaces, gold accents, dark/light peers).</li>
 <li>Detail surfaces come in three shapes: content forms (products/posts/services/projects/menu dishes, with grouped fields, revisions and media pickers), record details (orders, bookings, tickets, inquiries, campaigns, banners…) with status actions in a side card, and the tabbed Settings page.</li>
 <li>Role gating: editors see content surfaces, staff operations, owners everything including licence/settings danger zones (apps/accounts/permissions.py can_access_space).</li>
 <li>No dots or pulsing indicators anywhere: counts are badges, status is chips, health is icons + text. The dashboard accent follows ThemeSettings.dashboard_accent (default Cafe89 gold).</li>

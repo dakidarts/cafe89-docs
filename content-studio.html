@@ -47,7 +47,7 @@
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
@@ -57,11 +57,11 @@
 
 <p>Space → Pages → open a page → Studio (/space/editor/&lt;uuid&gt;/). Layout follows the Shopify theme-editor pattern:</p>
 <ul>
-<li>Top bar: back to pages, page picker (template switcher), draft/live state, device toggles (desktop/tablet/mobile), save state, undo/redo, theme toggle, View, History, Settings, Publish.</li>
-<li>Left rail: Sections tab (ordered layers with visibility toggles, keyboard-accessible reorder, add-section) and Library tab (searchable block library + presets).</li>
+<li>Top bar: back to pages, page picker (page switcher + collection item sample picker), draft/live state, device toggles (desktop/tablet/mobile), save state, undo/redo, editor theme toggle, View, History, Settings, Publish.</li>
+<li>Left tool rail (mirrors the RealToz editor): <strong>Structure</strong> (Sections + Library tabs with ordered layers, visibility, reorder/duplicate/delete and searchable block library + saved presets), <strong>Theme</strong> (light/dark palette tokens, display/body/mono/hand fonts, font import URL, base size, radius, default theme for new visitors, custom CSS — saved through /api/cms/theme/), <strong>SEO &amp; sharing</strong> (SEO title/meta description with live counters, canonical URL, social share image from the media library, hide-from-search, include-in-sitemap, include-in-site-search, Google result + social card previews, per-language translated SEO fields), <strong>History</strong> (revision list with restore into draft) and <strong>Page settings</strong> (title, path, kind, collection, layout, canvas mode/title/caption, body class, visibility, discard draft, duplicate, export/import JSON, advanced settings link, delete). Quick links to Media library, Menus and All pages sit at the bottom of the rail.</li>
 <li>Centre: live preview iframe of the real public page (device widths via the top-bar toggles). Studio previews render draft snapshots, so edits never leak publicly before Publish.</li>
 <li>Right rail: schema-driven inspector for the selected section — text, rich HTML (WYSIWYG toolbar), image picker (media library), URLs, booleans, selects, colours and repeatable list rows — plus a per-section editing-language selector.</li>
-<li>Drawers: page settings (path/kind/collection/SEO/visibility, duplicate, discard draft, delete) and revision history (restore stages a draft; publishing makes it live).</li>
+<li>SEO fields publish to the public document head: title, meta description, canonical URL, Open Graph image/title/description, robots noindex/nofollow; sitemap and site search respect show_in_sitemap/show_in_search.</li>
 </ul>
 <h2 id="how-saving-works">How saving works</h2>
 <ul>
