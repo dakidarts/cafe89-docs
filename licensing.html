@@ -61,7 +61,7 @@
 <li>codester — sold on Codester. No LicenseHub enforcement (the marketplace licence governs the sale); the licence screens are hidden and middleware is inert.</li>
 <li>demo — read-only public preview (DemoReadOnlyMiddleware blocks unsafe writes for everyone, including staff; reads, language and theme preferences stay live).</li>
 </ul>
-<p>The LicenseHub client (apps/licensing/client.py) talks to https://dakidarts.com/api/licensing/v1 (activate/verify/deactivate/updates/check), verifies Ed25519-signed certificates when present, stores masked keys + validation logs + hub payloads, and records every check. Offline grace: LICENSE_OFFLINE_GRACE_DAYS (default 7) via LicenseHubSettings. Management: license_activate command and Space → License (activate, verify now, check updates, deactivate). The hub itself is the Dakidarts storefront codebase (~/dakidarts-new-site on the maintainer machine).</p>
+<p>The LicenseHub client (apps/licensing/client.py) talks to https://dakidarts.com/api/licensing/v1 (activate/verify/deactivate/updates/check), verifies Ed25519-signed certificates when present, stores masked keys + validation logs + hub payloads, and records every check. Offline grace: LICENSE_OFFLINE_GRACE_DAYS (default 7) via LicenseHubSettings. Management: license_activate command and Space → License (activate, verify now, check updates, deactivate). The hub itself is the Dakidarts storefront codebase.</p>
 <p>Codester/demo builds must never re-enable enforcement: scripts/build_distribution.py rewrites config/edition.py and env defaults per edition — verify extracted archives before shipping (see DISTRIBUTION.md).</p>
 <h2 id="licensehub-v1-contract-verified-v1-0-0">LicenseHub v1 contract — verified v1.0.0</h2>
 <ul>
