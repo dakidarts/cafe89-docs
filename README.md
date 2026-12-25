@@ -14,7 +14,7 @@
   <a href="https://demo-cafe89.dakidarts.com"><img src="https://img.shields.io/badge/live%20demo-demo--cafe89.dakidarts.com-282726?style=flat-square" alt="Live demo"></a>
   <img src="https://img.shields.io/badge/Django-5.2-0C4B33?style=flat-square&logo=django&logoColor=white" alt="Django 5.2">
   <img src="https://img.shields.io/badge/Python-3.11%20--%203.14-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11 to 3.14">
-  <img src="https://img.shields.io/badge/tests-401%20passing-c79c60?style=flat-square" alt="401 automated tests passing">
+  <img src="https://img.shields.io/badge/tests-410%20passing-c79c60?style=flat-square" alt="410 automated tests passing">
   <img src="https://img.shields.io/badge/editions-dakidarts%20%C2%B7%20codester%20%C2%B7%20demo-8a5f24?style=flat-square" alt="dakidarts, codester and demo editions">
 </p>
 

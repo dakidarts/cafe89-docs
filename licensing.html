@@ -47,13 +47,13 @@
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>25 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Ship</span></div>
       <h1>Licensing</h1>
-
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#licensehub-v1-contract-verified-v1-0-0">LicenseHub v1 contract — verified v1.0.0</a></nav>
 
 <p>Cafe89 ships in three editions (config/edition.py, CAFE89_EDITION env):</p>
 <ul>
@@ -63,6 +63,16 @@
 </ul>
 <p>The LicenseHub client (apps/licensing/client.py) talks to https://dakidarts.com/api/licensing/v1 (activate/verify/deactivate/updates/check), verifies Ed25519-signed certificates when present, stores masked keys + validation logs + hub payloads, and records every check. Offline grace: LICENSE_OFFLINE_GRACE_DAYS (default 7) via LicenseHubSettings. Management: license_activate command and Space → License (activate, verify now, check updates, deactivate). The hub itself is the Dakidarts storefront codebase (~/dakidarts-new-site on the maintainer machine).</p>
 <p>Codester/demo builds must never re-enable enforcement: scripts/build_distribution.py rewrites config/edition.py and env defaults per edition — verify extracted archives before shipping (see DISTRIBUTION.md).</p>
+<h2 id="licensehub-v1-contract-verified-v1-0-0">LicenseHub v1 contract — verified v1.0.0</h2>
+<ul>
+<li>Product: cafe89 (LicenseHub code CAFE); endpoints live under {DAKIDARTS_LICENSEHUB_URL}/api/licensing/v1/.</li>
+<li>Endpoints: activate, verify, deactivate, heartbeat, updates/check.</li>
+<li>Activation payload: license_key, installation_id, domain, environment, fingerprint, version, product; verify/heartbeat/deactivate use license_key + installation_id (heartbeat also sends version, domain); updates/check sends license_key, installation_id, current_version, channel (stable).</li>
+<li>Responses return valid, license, activation, certificate (dklh1.&lt;payload&gt;.&lt;signature&gt;), certificate_payload, public_key, key_id, policy and server_time. The client verifies the Ed25519 signature before trusting claims and stores the certificate plus public key for offline grace while LicenseHub is unreachable.</li>
+<li>updates/check returns update_available, current_version, latest, release, available_releases, download_url and download_expires_in; release fields include version, notes, published_at, artifact_sha256, download_url and artifacts.</li>
+<li>Verified in this release: updates/check now sends current_version and channel (was version).</li>
+<li>See docs/ in this workspace for installation, editions and release notes; never edit the buyer HTML documentation site for internal protocol changes.</li>
+</ul>
       <nav class="docs-pager"><a class="prev" href="deployment.html"><span>Previous</span>Deployment</a><a class="next" href="distribution.html"><span>Next</span>Distribution</a></nav>
     </article>
   </main>

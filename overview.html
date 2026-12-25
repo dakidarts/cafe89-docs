@@ -47,13 +47,13 @@
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>CAFE89 1.0.0</span><span>dakidarts edition</span><span>25 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Start here</span></div>
       <h1>Overview</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#highlights">Highlights</a><a class="" href="#quick-start">Quick start</a><a class="" href="#tests">Tests</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#highlights">Highlights</a><a class="" href="#quick-start">Quick start</a><a class="" href="#tests">Tests</a><a class="" href="#demo-access-chooser">Demo access chooser</a></nav>
 
 <p>A complete, database-driven coffee shop website and shop: seeded catalogue (beans, brew gear, bakes, signature drinks), counter menu with a server-side basket, bookings, journal, services and projects — every page editable in the Content Studio, a Shopify-style WYSIWYG editor (left sections rail, centre desktop/tablet/mobile preview, right inspector, top controls).</p>
 <h2 id="highlights">Highlights</h2>
@@ -75,6 +75,20 @@
 <p>.venv/bin/python manage.py check .venv/bin/python -m pytest -q</p>
 <p>182 tests cover the public site, Studio draft/publish, basket→checkout, payment webhooks, bookings, newsletter, licensing, demo mode and i18n.</p>
 <p>Developed by Dakidarts. See LICENSE / distribution notes in the documentation for edition terms.</p>
+<h2 id="demo-access-chooser">Demo access chooser</h2>
+<p>In demo mode the login page shows a <strong>Demo access</strong> card above the sign-in form. Each account has a <strong>Use</strong> button that fills the form's login/username/email and password fields (visitor then presses Sign in). The card is rendered only when demo mode is active and is intentionally absent from production / Dakidarts editions.</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Login</th><th>Password</th><th>Detail</th></tr></thead><tbody><tr><td>Owner</td><td><code>owner@cafe89.studio</code></td><td><code>DEMO_ACCOUNT_PASSWORD</code></td><td>Settings, team and every module</td></tr><tr><td>Content editor</td><td><code>editor@cafe89.studio</code></td><td><code>cafe89-editor</code></td><td>Studio, pages, menu and media</td></tr><tr><td>Customer</td><td><code>client@example.com</code></td><td><code>cafe89-client</code></td><td>Account, orders, bookings and workshop seats</td></tr></tbody></table></div>
+<p>Listed accounts use different role passwords; each row displays its own password and the <strong>Use</strong> button fills it.</p>
+<p>Implementation:</p>
+<ul>
+<li><code>apps/core/demo_access.py</code> — account list, password lookup and demo-mode gate (<code>demo_access_context</code>).</li>
+<li><code>apps.core.demo_access.demo_access_context</code> — registered in the template context processors.</li>
+<li><code>templates/partials/demo_access.html</code> — card markup, included by the login template.</li>
+<li><code>static/demo-access.css</code> / <code>static/demo-access.js</code> — styling and form-fill behaviour.</li>
+<li>Demo-mode flag: <code>bool(getattr(settings, 'DEMO_MODE', False)) or getattr(settings, 'DISTRIBUTION_EDITION', '') == 'demo'</code>.</li>
+<li>Verify locally with <code>scripts/local_validate.py</code> then <code>scripts/verify_demo_access.py</code> in <code>~/dakidarts-infra</code></li>
+<p>(GETs the login page, checks every account/password is rendered, and POSTs each login).</p>
+</ul>
       <nav class="docs-pager"><a class="next" href="getting-started.html"><span>Next</span>Getting started</a></nav>
     </article>
   </main>
