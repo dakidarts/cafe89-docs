@@ -74,7 +74,7 @@
 <li>analytics — PageView + Event telemetry middleware.</li>
 <li>search — search index entries, query logs, faceted public search.</li>
 <li>dashboard — Space shell: overview, analytics, generic resource lists (paginated, thumbnails), content forms, settings tabs.</li>
-<li>licensing — Dakidarts LicenseHub client (dakidarts edition only).</li>
+<li>licensing — optional Dakidarts LicenseHub client and write gate (dakidarts edition only; removed from Codester and demo archives).</li>
 </ul>
 <h2 id="identity-uuid4-everywhere">Identity: UUID4 everywhere</h2>
 <p>Every model inherits BaseModel = integer id (internal) + public_id UUID4 (used in every URL, API payload and template link). Staff URLs look like /space/products/&lt;uuid&gt;/. Slugs remain the public identifier for collection detail pages (/shop/&lt;slug&gt;/) because they are human-readable SEO URLs; orders/bookings/tickets carry human numbers (C89-…, BK-…) derived from UUIDs.</p>
@@ -95,7 +95,7 @@
       <p>An editorial portfolio, shop and studio platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
-    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/cafe89" target="_blank" rel="noopener">Buy CAFE89</a><a href="https://cafe89.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/cafe89" target="_blank" rel="noopener">Buy CAFE89</a></div>
     <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 CAFE89. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">demo-cafe89.dakidarts.com</a></span></div>

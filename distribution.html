@@ -58,10 +58,11 @@
 <p>scripts/build_distribution.py builds three archives into dist/ from this checkout:</p>
 <ul>
 <li>cafe89-dakidarts-&lt;version&gt;.zip — full source, edition=dakidarts, licence enforcement on, demo accounts/seed included, .env.example + INSTALL notes.</li>
-<li>cafe89-codester-&lt;version&gt;.zip — full source, edition=codester, no LicenseHub enforcement, plus codester-release/ listing copy (name, short/long descriptions, features, requirements, reviewer notes, tags).</li>
-<li>cafe89-demo-&lt;version&gt;.zip — edition=demo + CAFE89_ENV=demo: read-only, seeded, DEMO_ACCOUNT_PASSWORD-driven demo logins.</li>
+<li>cafe89-codester-&lt;version&gt;.zip — full source, edition=codester, no LicenseHub client/activation/middleware, generated edition-specific buyer manual at <code>documentations/index.html</code> (no LicenseHub or activation instructions), clean Codester README, <code>pytest.ini</code> included, no <code>__pycache__</code>. Listing copy lives in codester-release/ (not inside the archive).</li>
+<li>cafe89-demo-&lt;version&gt;.zip — edition=demo + CAFE89_ENV=demo: read-only, seeded, DEMO_ACCOUNT_PASSWORD-driven demo logins and its own generated manual.</li>
 </ul>
-<p>Always verify an extracted archive before publishing: unzip to a temp dir, create a venv, pip install, migrate, seed (dakidarts/codester) or seed demo, run manage.py check + smoke URLs. The dakidarts archive must refuse writes before activation and accept them after a valid key is entered (test with a hub-issued demo key); the codester archive must write freely with no licence screen; the demo archive must refuse writes even when signed in.</p>
+<p>Each archive is built with a freshly generated static manual for its edition (<code>scripts/build_documentation.py --edition &lt;edition&gt;</code>). For non-dakidarts editions the builder removes the Licensing and Distribution pages, rewrites Architecture/Dashboard/Configuration/Deployment/Testing/Overview copy, and fails if generated HTML/Markdown/JSON still contains LicenseHub, LICENSE_ENFORCEMENT, LicenseLockMiddleware, Space → License, purchase key or other activation instructions.</p>
+<p>Always verify an extracted archive before publishing: unzip to a temp dir, create a venv, pip install, migrate, seed (dakidarts/codester) or seed demo, run manage.py check + smoke URLs. Expected test suites after extraction: dakidarts 410 tests + 246 subtests; Codester and demo 402 tests + 242 subtests (the 8 licence-lock tests are pruned with the licensing app and <code>pytest.ini</code> is included). The dakidarts archive must refuse writes before activation and accept them after a valid key is entered (test with a hub-issued demo key); the codester archive must write freely with no licence screen; the demo archive must refuse writes even when signed in.</p>
 <p>Version bumps: CAFE89_VERSION env / config default, then rebuild. Never hand-edit edition markers outside this script.</p>
       <nav class="docs-pager"><a class="prev" href="licensing.html"><span>Previous</span>Licensing</a><a class="next" href="testing.html"><span>Next</span>Testing</a></nav>
     </article>
@@ -74,7 +75,7 @@
       <p>An editorial portfolio, shop and studio platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
-    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/cafe89" target="_blank" rel="noopener">Buy CAFE89</a><a href="https://cafe89.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/cafe89" target="_blank" rel="noopener">Buy CAFE89</a></div>
     <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 CAFE89. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-cafe89.dakidarts.com" target="_blank" rel="noopener">demo-cafe89.dakidarts.com</a></span></div>
